@@ -293,3 +293,21 @@ function pyenv-init() {
     eval "$(pyenv init -)"
 }
 # ---------------------------------------
+
+# ---------------- Bitwarden ----------------
+# Auth bitwarden secrets
+function bws-auth() {
+    local token
+
+    token="$(secret-tool lookup \
+        service bitwarden-secrets-manager \
+        account generic-talos \
+        credential access-token)" || return 1
+
+    [[ -n "$token" ]] || return 1
+
+    BWS_ACCESS_TOKEN="$token" command bws "$@"
+}
+# -------------------------------------------
+
+
